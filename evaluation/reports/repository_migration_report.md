@@ -3,7 +3,7 @@
 **Project:** SmartID Risk — AI-Powered Identity and Document Fraud Risk Assessment for Merchant Onboarding
 **Task:** Prepare the current local tree and push to the new GitHub repo `sathvikagudise/SmartID-Risk`
 **Date:** 2026-08-28
-**Status of this document:** INVENTORY ONLY — staging/push **NOT** performed (awaiting go-ahead per owner decision).
+**Status of this document:** MIGRATION COMPLETED — approved files pushed to `SmartID-Risk`.
 
 ---
 
@@ -166,8 +166,66 @@ implemented.
 
 ## 13. Decision gate
 
-As instructed by the owner, this is **inventory-only** for review. No files were staged,
-committed, or pushed.
+Per owner approval, the approved inventory was staged, committed, and pushed.
+
+---
+
+## 14. Migration result (post-push)
+
+| Item | Value |
+|------|-------|
+| New repository | `https://github.com/sathvikagudise/SmartID-Risk.git` |
+| Branch (remote) | `main` |
+| Final commit (local + remote) | `d4d2ce8ddffedce4a817e108c4ac2c85a0443675` — "Initialize SmartID Risk project" |
+| History | Single clean root commit (no old history) |
+| Files pushed | 109 |
+| Raw dataset files pushed | 0 |
+| Identity/sample documents pushed | 0 |
+| Secrets pushed | 0 |
+| Database files pushed | 0 |
+| Model checkpoints/weights pushed | 0 |
+| Nested repository files pushed | 0 |
+| Image/sample files pushed | 0 |
+
+**Excluded categories (confirmed absent on remote):**
+- `data/` (raw FantasyID, manifests, splits)
+- `models/` (craft_mlt_25k.pth, crnn.pth, forgery_model.pkl — license review pending)
+- `experiments/results|checkpoints|logs`
+- backend runtime data/logs, `*.db`
+- sample/identity images, nested `smartidverification/` repo
+- node_modules, caches, `__pycache__`, `*.pyc`, secret files
+
+**Security scan result:** CLEAN — no hardcoded real secrets, API keys, private keys, or tokens
+in pushed content. Backend config loads secrets from environment variables with safe defaults.
+`frontend/.env.example` is a harmless template (`VITE_API_URL` only).
+
+**Dataset status:** Raw dataset, splits, and manifests NOT pushed (regenerated locally via
+committed scripts; FantasyID cc-by-4.0). Upload instructions in README.
+
+**Model-weight status:** Pushed = 0. `models/*` weights remain local only;
+**MODEL WEIGHT LICENSE REVIEW REQUIRED** before any future distribution.
+
+**SmartID Risk status (accurate):** Phase 1–3 completed; Phase 4 pipeline/code audit
+completed; EXP001 GPU training PENDING; final forgery-model metrics PENDING; risk-engine
+integration future.
 
 REPOSITORY MIGRATION STATUS:
-AWAITING GO-AHEAD (inventory delivered for review)
+COMPLETED
+
+New repository:
+https://github.com/sathvikagudise/SmartID-Risk
+
+Commit:
+d4d2ce8ddffedce4a817e108c4ac2c85a0443675
+
+Branch:
+main
+
+Sensitive/raw data pushed:
+ZERO
+
+Model weights pushed:
+ZERO
+
+EXP001:
+PENDING GPU EXECUTION
