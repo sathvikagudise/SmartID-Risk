@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files with secrets
+.env
+.env.local
+backend/.env
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build artifacts
+frontend/dist/
+
+# Runtime / Uploaded data (PII)
+uploads/
+backend/uploads/
+backend/data/
+data/
+
+# Logs
+*.log
+logs/
+backend/logs/
+
+# Test / Cache
+.pytest_cache/
+.cache/
+.mypy_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Model files (large binaries — download separately)
+models/*.pth
+models/*.pkl
+models/trained/
+
+# Experiment artifacts (checkpoints/results/logs — keep large binaries out of Git;
+# they live under experiments/results and must be uploaded/downloaded separately)
+experiments/results/
+experiments/checkpoints/
+experiments/logs/
+
+# Project-specific
+nul
+test_images/

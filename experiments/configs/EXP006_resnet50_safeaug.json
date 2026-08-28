@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP006_resnet50_safeaug",
+  "root": "C:/Users/sathv/Downloads/Creations/smartidverification",
+  "arch": "resnet50",
+  "model_version": "1.0",
+  "image_size": 224,
+  "batch_size": 32,
+  "lr": 3e-4,
+  "weight_decay": 1e-4,
+  "epochs": 30,
+  "seed": 42,
+  "freeze": "finetune_all",
+  "class_weight_mode": "balanced",
+  "aug_level": "safe",
+  "threshold_criterion": "max_f1",
+  "patience": 6,
+  "num_workers": 4,
+  "selection_metric": "pr_auc",
+  "note": "Ablation EXP-B: ResNet-50 with forensically SAFE augmentation (small rotation + mild color). Compared against EXP-A. Evaluation on validation only."
+}

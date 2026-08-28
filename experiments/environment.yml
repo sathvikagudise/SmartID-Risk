@@ -1,0 +1,13 @@
+name: smartid-risk
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch>=2.1
+  - torchvision>=0.16
+  - numpy
+  - pillow
+  - scikit-learn
+  - matplotlib
+  - pip

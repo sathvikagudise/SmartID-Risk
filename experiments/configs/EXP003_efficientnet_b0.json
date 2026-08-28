@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP003_efficientnet_b0",
+  "root": "C:/Users/sathv/Downloads/Creations/smartidverification",
+  "arch": "efficientnet_b0",
+  "model_version": "1.0",
+  "image_size": 224,
+  "batch_size": 32,
+  "lr": 3e-4,
+  "weight_decay": 1e-4,
+  "epochs": 30,
+  "seed": 42,
+  "freeze": "finetune_all",
+  "class_weight_mode": "balanced",
+  "aug_level": "safe",
+  "threshold_criterion": "max_f1",
+  "patience": 6,
+  "num_workers": 4,
+  "selection_metric": "pr_auc",
+  "note": "EfficientNet-B0 ImageNet-pretrained alternative. Same protocol as baseline. Controlled comparison vs ResNet-50."
+}
