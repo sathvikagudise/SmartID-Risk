@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP001_CPU_resnet18_128",
+  "root": ".",
+  "arch": "resnet18",
+  "model_version": "1.0",
+  "image_size": 128,
+  "batch_size": 32,
+  "lr": 3e-4,
+  "weight_decay": 1e-4,
+  "epochs": 20,
+  "seed": 42,
+  "freeze": "finetune_all",
+  "class_weight_mode": "balanced",
+  "aug_level": "safe",
+  "threshold_criterion": "max_f1",
+  "patience": 6,
+  "num_workers": 0,
+  "selection_metric": "pr_auc",
+  "note": "CPU-constrained baseline: ResNet-18 at 128x128, ImageNet-pretrained, weighted cross-entropy, early-stop on validation PR-AUC, safe augmentation, seed 42. num_workers=0 for single-process stability on Windows CPU. This is a HARDWARE-CONSTRAINED baseline and does NOT replace the deferred EXP001_GPU_resnet50_224 experiment. 128x128 is used because training runs on CPU-only hardware."
+}

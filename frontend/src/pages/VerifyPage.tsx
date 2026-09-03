@@ -6,6 +6,7 @@ import { Button } from "@/shared/ui/button";
 import { Badge } from "@/shared/ui/badge";
 import { Alert, AlertDescription } from "@/shared/ui/alert";
 import { useVerification } from "@/features/verification/hooks";
+import { RiskDashboard } from "@/features/verification/RiskDashboard";
 import type { VerificationReport } from "@/features/verification/types";
 
 const container = {
@@ -74,6 +75,62 @@ function DropZone({ label, file, onFile }: { label: string; file: File | null; o
   );
 }
 
+// Presentational states extracted for testability (no hooks / no API access).
+export function ProcessingState() {
+  return (
+    <Card>
+      <CardContent className="p-6">
+        <div className="space-y-4" role="status" aria-live="polite">
+          <div className="flex items-center gap-3">
+            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+            <div className="flex-1">
+              <p className="text-sm font-medium">Processing your verification request...</p>
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                <motion.div
+                  className="h-full rounded-full bg-primary"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            No risk result is available yet. Results (if any) will appear when processing is complete.
+          </p>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+            <span>Forgery detection</span>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+            <span>Face matching</span>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
+            <span>Generating report</span>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function RequestError({ message }: { message?: string }) {
+  return (
+    <Alert variant="destructive" role="alert">
+      <AlertDescription>
+        <p className="font-medium">Verification could not be completed.</p>
+        <p className="text-xs text-muted-foreground">
+          {message
+            ? `Details: ${message}`
+            : "An unexpected error occurred. This is not a risk result or a low-risk signal."}
+        </p>
+      </AlertDescription>
+    </Alert>
+  );
+}
+
 export default function VerifyPage() {
   const [idFile, setIdFile] = useState<File | null>(null);
   const [selfieFile, setSelfieFile] = useState<File | null>(null);
@@ -88,6 +145,9 @@ export default function VerifyPage() {
       return;
     }
     setError("");
+    // Clear any previous report/error so a stale result is never shown while
+    // the current request is processing.
+    verification.reset();
     verification.mutate({ idImage: idFile, selfie: selfieFile });
   };
 
@@ -142,49 +202,14 @@ export default function VerifyPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            <Card>
-              <CardContent className="p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                    <div className="flex-1">
-                      <p className="text-sm font-medium">Running OCR...</p>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                        <motion.div
-                          className="h-full rounded-full bg-primary"
-                          initial={{ width: "0%" }}
-                          animate={{ width: "100%" }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
-                    <span>Forgery detection</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
-                    <span>Face matching</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <div className="h-2 w-2 rounded-full bg-muted-foreground/30" />
-                    <span>Generating report</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <ProcessingState />
           </motion.div>
         )}
       </AnimatePresence>
 
       {verification.error && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <Alert variant="destructive">
-            <AlertDescription>
-              Verification failed: {(verification.error as { message?: string })?.message || "Unknown error"}
-            </AlertDescription>
-          </Alert>
+          <RequestError message={(verification.error as { message?: string })?.message} />
         </motion.div>
       )}
 
@@ -339,6 +364,11 @@ function ReportView({ report, onReset }: { report: VerificationReport; onReset: 
           </CardContent>
         </Card>
       </motion.div>
+
+      {/* AI-Assisted Risk Assessment (additive) */}
+      <div aria-label="Risk assessment section">
+        <RiskDashboard risk={report.risk} />
+      </div>
 
       {/* Heatmap & Attention Map */}
       <div className="grid gap-4 md:grid-cols-2">

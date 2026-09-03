@@ -26,6 +26,40 @@ logger = logging.getLogger("smartid")
 router = APIRouter()
 
 
+def _safe_float(value, default=0.0):
+    """Coerce a pipeline value to float, or `default` when not numeric.
+
+    Booleans count as non-numeric so a stray ``True`` never inflates a score.
+    NaN/Inf pass through unchanged (pre-existing legacy behavior).
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return default
+    return float(value)
+
+
+def _sanitize_legacy(result, numeric_keys=(), dict_keys=(), str_keys=()):
+    """Normalize a pipeline result for the LEGACY score/explainability path only.
+
+    The risk engine consumes the raw results BEFORE this runs, so malformed
+    evidence still resolves to UNKNOWN/FAILED/INSUFFICIENT_EVIDENCE and can
+    never become LOW. Here a non-dict becomes ``{}`` so the existing
+    missing-key defaults apply, and wrong-typed inner values are coerced to
+    safe types so the legacy arithmetic/explainability cannot crash.
+    """
+    if not isinstance(result, dict):
+        return {}
+    out = dict(result)
+    for key in numeric_keys:
+        out[key] = _safe_float(out.get(key))
+    for key in dict_keys:
+        if not isinstance(out.get(key), dict):
+            out[key] = {}
+    for key in str_keys:
+        value = out.get(key)
+        out[key] = value if isinstance(value, str) else ""
+    return out
+
+
 def _persist_verification(user_id: int, status: str, score: float, face_score: float, forgery_score: float, ocr_result: dict, reasons: dict, report_path: str):
     engine = get_engine()
     with engine.connect() as conn:
@@ -87,6 +121,27 @@ async def run_verification(request_id: Optional[str] = Form(None), id_image: Opt
     forgery_result = analyze_image_forgery(id_path)
     face_result = run_face_match(id_path, selfie_path)
 
+    # Risk engine (additive, non-fatal): never alters the legacy decision below.
+    try:
+        from app.risk_engine.engine import build_risk_decision
+        risk = build_risk_decision(face_result, forgery_result, ocr_result).to_dict()
+    except Exception:
+        logger.exception("Risk engine failed (non-fatal); risk block omitted")
+        risk = None
+
+    # Sanitize for the legacy path AFTER the risk engine has consumed the raw
+    # results. Wrong-typed/non-dict pipeline output must not crash the legacy
+    # score/explainability path below, and must never surface as LOW (the risk
+    # block above already resolved it to UNKNOWN/FAILED -> INSUFFICIENT_EVIDENCE).
+    face_result = _sanitize_legacy(face_result, numeric_keys=("face_score",))
+    forgery_result = _sanitize_legacy(forgery_result, numeric_keys=("forgery_score",))
+    ocr_result = _sanitize_legacy(
+        ocr_result,
+        numeric_keys=("avg_confidence",),
+        dict_keys=("fields",),
+        str_keys=("raw_text",),
+    )
+
     # Combine scores
     face_score = face_result.get("face_score", 0.0)
     forgery_score = forgery_result.get("forgery_score", 0.0)
@@ -111,6 +166,7 @@ async def run_verification(request_id: Optional[str] = Form(None), id_image: Opt
         "forgery": forgery_result,
         "ocr": ocr_result,
         "reasons": reasons,
+        "risk": risk,
         "heatmap": heatmap,
         "attention_map": attention_map,
     }

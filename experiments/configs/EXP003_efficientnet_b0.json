@@ -1,6 +1,6 @@
 {
   "experiment_id": "EXP003_efficientnet_b0",
-  "root": "C:/Users/sathv/Downloads/Creations/smartidverification",
+  "root": ".",
   "arch": "efficientnet_b0",
   "model_version": "1.0",
   "image_size": 224,

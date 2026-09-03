@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP002_GPU_resnet18_224",
+  "root": ".",
+  "arch": "resnet18",
+  "model_version": "1.0",
+  "image_size": 224,
+  "batch_size": 32,
+  "lr": 3e-4,
+  "weight_decay": 1e-4,
+  "epochs": 20,
+  "seed": 42,
+  "freeze": "finetune_all",
+  "class_weight_mode": "balanced",
+  "aug_level": "safe",
+  "threshold_criterion": "max_f1",
+  "patience": 6,
+  "num_workers": 0,
+  "selection_metric": "pr_auc",
+  "note": "CONTROLLED RESOLUTION EXPERIMENT: ResNet-18 at 224x224, ImageNet-pretrained, weighted cross-entropy, early-stop on validation PR-AUC, safe augmentation, seed 42. Frozen Phase 3 FantasyID split. Primary scientific variable = IMAGE RESOLUTION (128 -> 224) vs EXP001_CPU_resnet18_128. IMPORTANT HONEST DEVIATION: this machine has NO GPU (torch.cuda.is_available()==False, CPU-only build, no nvidia-smi). The experiment ID is EXP002_GPU_resnet18_224 per the protocol, but the run is ACTUALLY EXECUTED ON CPU and recorded as such in provenance (env.device='cpu'). This is a CPU-run labeled to reflect the intended GPU experiment; do NOT claim GPU training occurred. num_workers=0 for single-process stability on Windows CPU."
+}

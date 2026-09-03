@@ -1,0 +1,38 @@
+{
+  "split": "seen_card_secondary_test",
+  "n_samples": 633,
+  "n_cards": 211,
+  "class_counts": {
+    "bonafide": 0,
+    "forged": 633
+  },
+  "threshold": 0.435,
+  "precision": 1.0,
+  "recall": 0.2353870458135861,
+  "f1": 0.38107416879795397,
+  "roc_auc": NaN,
+  "pr_auc": 1.0,
+  "balanced_accuracy": 0.11769352290679305,
+  "sensitivity": 0.2353870458135861,
+  "specificity": 0.0,
+  "fpr": 0.0,
+  "fnr": 0.764612954186414,
+  "confusion": {
+    "tp": 149,
+    "fp": 0,
+    "fn": 484,
+    "tn": 0
+  },
+  "class_wise": {
+    "bonafide": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "forged": {
+      "precision": 1.0,
+      "recall": 0.2353870458135861,
+      "f1": 0.38107416879795397
+    }
+  }
+}

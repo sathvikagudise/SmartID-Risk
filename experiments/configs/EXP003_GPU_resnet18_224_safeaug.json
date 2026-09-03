@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP003_GPU_resnet18_224_safeaug",
+  "root": ".",
+  "arch": "resnet18",
+  "model_version": "1.0",
+  "image_size": 224,
+  "batch_size": 32,
+  "lr": 3e-4,
+  "weight_decay": 1e-4,
+  "epochs": 20,
+  "seed": 42,
+  "freeze": "finetune_all",
+  "class_weight_mode": "balanced",
+  "aug_level": "none",
+  "threshold_criterion": "max_f1",
+  "patience": 6,
+  "num_workers": 0,
+  "selection_metric": "pr_auc",
+  "note": "CONTROLLED AUGMENTATION EXPERIMENT (safeaug control): ResNet-18 at 224x224, ImageNet-pretrained, weighted cross-entropy, early-stop on validation PR-AUC, seed 42, frozen Phase 3 FantasyID split. IMPORTANT EXECUTION DECISION (user-approved): EXP002 was ALREADY trained with the audited forensic-safe augmentation (aug_level='safe'), so running 'safe' here would have been an exact duplicate. To isolate the augmentation effect, this run uses aug_level='none' (resize+crop only, NO rotation/color jitter) as the no-augmentation control at 224x224. The experiment ID retains '_safeaug' per the protocol but the ACTUAL configuration is the no-aug control; compare EXP002(safe) vs EXP003(none) to test whether forensic-safe augmentation improves generalization. SECOND DEVIATION: no GPU on this machine (torch.cuda.is_available()==False, CPU-only build); run is EXECUTED ON CPU and recorded in provenance (env.device='cpu'). Do NOT claim GPU training occurred. num_workers=0 for single-process stability on Windows CPU."
+}

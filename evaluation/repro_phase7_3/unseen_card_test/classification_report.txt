@@ -1,0 +1,45 @@
+Classification report
+split: unseen_card_test  threshold: 0.435
+
+          precision  recall  f1
+BONAFIDE      0.297    0.247  0.270
+FORGED        0.551    0.613  0.580
+
+{
+  "split": "unseen_card_test",
+  "n_samples": 752,
+  "n_cards": 151,
+  "class_counts": {
+    "bonafide": 300,
+    "forged": 452
+  },
+  "threshold": 0.435,
+  "precision": 0.5506958250497018,
+  "recall": 0.6128318584070797,
+  "f1": 0.5801047120418849,
+  "roc_auc": 0.43863569321533924,
+  "pr_auc": 0.6041522338107286,
+  "balanced_accuracy": 0.4297492625368732,
+  "sensitivity": 0.6128318584070797,
+  "specificity": 0.24666666666666667,
+  "fpr": 0.7533333333333333,
+  "fnr": 0.38716814159292035,
+  "confusion": {
+    "tp": 277,
+    "fp": 226,
+    "fn": 175,
+    "tn": 74
+  },
+  "class_wise": {
+    "bonafide": {
+      "precision": 0.2971887550200803,
+      "recall": 0.24666666666666667,
+      "f1": 0.26958105646630237
+    },
+    "forged": {
+      "precision": 0.5506958250497018,
+      "recall": 0.6128318584070797,
+      "f1": 0.5801047120418849
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "experiment_id": "EXP001_resnet50_baseline",
-  "root": "C:/Users/sathv/Downloads/Creations/smartidverification",
+  "root": ".",
   "arch": "resnet50",
   "model_version": "1.0",
   "image_size": 224,

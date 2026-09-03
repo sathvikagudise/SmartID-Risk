@@ -1,0 +1,519 @@
+{
+  "reproducibility": {
+    "validation": {
+      "n": 378,
+      "runs": [
+        "stored",
+        "mine"
+      ],
+      "max_abs_prob_diff": 0.0,
+      "prediction_mismatches": 0
+    },
+    "unseen_card_test": {
+      "n": 752,
+      "runs": [
+        "stored",
+        "storedrepro_unseen",
+        "mine",
+        "mine_run2"
+      ],
+      "max_abs_prob_diff": 0.0,
+      "prediction_mismatches": 0
+    },
+    "seen_card_secondary_test": {
+      "n": 633,
+      "runs": [
+        "stored",
+        "mine"
+      ],
+      "max_abs_prob_diff": 0.0,
+      "prediction_mismatches": 0
+    }
+  },
+  "join": {
+    "validation": {
+      "joined": 378,
+      "missing_metadata": 0
+    },
+    "unseen_card_test": {
+      "joined": 752,
+      "missing_metadata": 0
+    },
+    "seen_card_secondary_test": {
+      "joined": 633,
+      "missing_metadata": 0
+    }
+  },
+  "score_dist": {
+    "validation:BONAFIDE": {
+      "n": 126,
+      "min": 4.612516146806911e-09,
+      "q05": 1.2234225899021567e-07,
+      "q10": 9.890735270801088e-07,
+      "q25": 0.00039332767482846975,
+      "median": 0.010705303400754929,
+      "mean": 0.08883052224206171,
+      "q75": 0.05996814277023077,
+      "q90": 0.3349315971136093,
+      "q95": 0.5591108351945877,
+      "max": 0.8712458610534668,
+      "std": 0.18784051393876625,
+      "pct_gt_0_5": 0.05555555555555555,
+      "pct_ge_0_435": 0.05555555555555555
+    },
+    "validation:FORGED": {
+      "n": 252,
+      "min": 0.1292562633752823,
+      "q05": 0.5604580909013749,
+      "q10": 0.7180449426174164,
+      "q25": 0.9651196748018265,
+      "median": 0.9968972206115723,
+      "mean": 0.9230959596378463,
+      "q75": 0.9997420012950897,
+      "q90": 0.9999587178230286,
+      "q95": 0.9999786615371704,
+      "max": 0.9999990463256836,
+      "std": 0.17195163396383908,
+      "pct_gt_0_5": 0.9603174603174603,
+      "pct_ge_0_435": 0.9603174603174603
+    },
+    "unseen_card_test:BONAFIDE": {
+      "n": 300,
+      "min": 0.009667235426604748,
+      "q05": 0.038436892069876195,
+      "q10": 0.06137978285551072,
+      "q25": 0.45368628203868866,
+      "median": 0.8472896814346313,
+      "mean": 0.6893441904863964,
+      "q75": 0.9619309902191162,
+      "q90": 0.9878048002719879,
+      "q95": 0.9943804472684861,
+      "max": 0.9997498393058777,
+      "std": 0.33601609674179284,
+      "pct_gt_0_5": 0.7333333333333333,
+      "pct_ge_0_435": 0.7533333333333333
+    },
+    "unseen_card_test:FORGED": {
+      "n": 452,
+      "min": 1.075888576451689e-05,
+      "q05": 0.0012092973745893687,
+      "q10": 0.0067469269502907995,
+      "q25": 0.07702584005892277,
+      "median": 0.7508472502231598,
+      "mean": 0.5734511120070045,
+      "q75": 0.9684380739927292,
+      "q90": 0.9921168625354767,
+      "q95": 0.9962292432785034,
+      "max": 0.9999765157699585,
+      "std": 0.40578929588114293,
+      "pct_gt_0_5": 0.5907079646017699,
+      "pct_ge_0_435": 0.6128318584070797
+    },
+    "seen_card_secondary_test:FORGED": {
+      "n": 633,
+      "min": 7.403456692145483e-08,
+      "q05": 2.189871593145654e-05,
+      "q10": 0.00027889216435141864,
+      "q25": 0.003565189428627491,
+      "median": 0.061999522149562836,
+      "mean": 0.2456979591277759,
+      "q75": 0.39327099919319153,
+      "q90": 0.9001038312911992,
+      "q95": 0.9780396103858947,
+      "max": 0.9998043179512024,
+      "std": 0.3306450008334826,
+      "pct_gt_0_5": 0.21958925750394945,
+      "pct_ge_0_435": 0.2353870458135861
+    }
+  },
+  "subgroups_unseen": {
+    "attack_type": {
+      "face": {
+        "n": 150,
+        "n_cards": 89,
+        "bonafide": 0,
+        "forged": 150,
+        "precision": 1.0,
+        "recall": 0.9533333333333334,
+        "f1": 0.9761092150170648,
+        "fnr": 0.04666666666666667,
+        "confusion": {
+          "tp": 143,
+          "fp": 0,
+          "fn": 7,
+          "tn": 0
+        }
+      },
+      "none": {
+        "n": 300,
+        "n_cards": 100,
+        "bonafide": 300,
+        "forged": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fnr": 0.0,
+        "confusion": {
+          "tp": 0,
+          "fp": 226,
+          "fn": 0,
+          "tn": 74
+        }
+      },
+      "text": {
+        "n": 302,
+        "n_cards": 139,
+        "bonafide": 0,
+        "forged": 302,
+        "precision": 1.0,
+        "recall": 0.44370860927152317,
+        "f1": 0.6146788990825688,
+        "fnr": 0.5562913907284768,
+        "confusion": {
+          "tp": 134,
+          "fp": 0,
+          "fn": 168,
+          "tn": 0
+        }
+      }
+    },
+    "device": {
+      "huawei": {
+        "n": 250,
+        "n_cards": 151,
+        "bonafide": 100,
+        "forged": 150,
+        "precision": 0.5580110497237569,
+        "recall": 0.6733333333333333,
+        "f1": 0.6102719033232629,
+        "fnr": 0.32666666666666666,
+        "confusion": {
+          "tp": 101,
+          "fp": 80,
+          "fn": 49,
+          "tn": 20
+        }
+      },
+      "iphone15": {
+        "n": 200,
+        "n_cards": 100,
+        "bonafide": 100,
+        "forged": 100,
+        "precision": 0.5034013605442177,
+        "recall": 0.74,
+        "f1": 0.5991902834008098,
+        "fnr": 0.26,
+        "confusion": {
+          "tp": 74,
+          "fp": 73,
+          "fn": 26,
+          "tn": 27
+        }
+      },
+      "iphone15pro": {
+        "n": 51,
+        "n_cards": 51,
+        "bonafide": 0,
+        "forged": 51,
+        "precision": 1.0,
+        "recall": 0.17647058823529413,
+        "f1": 0.3,
+        "fnr": 0.8235294117647058,
+        "confusion": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 42,
+          "tn": 0
+        }
+      },
+      "scan": {
+        "n": 251,
+        "n_cards": 151,
+        "bonafide": 100,
+        "forged": 151,
+        "precision": 0.5602409638554217,
+        "recall": 0.6158940397350994,
+        "f1": 0.5867507886435331,
+        "fnr": 0.3841059602649007,
+        "confusion": {
+          "tp": 93,
+          "fp": 73,
+          "fn": 58,
+          "tn": 27
+        }
+      }
+    },
+    "document_type": {
+      "arabic": {
+        "n": 9,
+        "n_cards": 3,
+        "bonafide": 0,
+        "forged": 9,
+        "precision": 1.0,
+        "recall": 0.1111111111111111,
+        "f1": 0.19999999999999998,
+        "fnr": 0.8888888888888888,
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 8,
+          "tn": 0
+        }
+      },
+      "chinese": {
+        "n": 27,
+        "n_cards": 9,
+        "bonafide": 0,
+        "forged": 27,
+        "precision": 1.0,
+        "recall": 0.07407407407407407,
+        "f1": 0.13793103448275862,
+        "fnr": 0.9259259259259259,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 25,
+          "tn": 0
+        }
+      },
+      "chinese2": {
+        "n": 245,
+        "n_cards": 41,
+        "bonafide": 123,
+        "forged": 122,
+        "precision": 0.5785714285714286,
+        "recall": 0.6639344262295082,
+        "f1": 0.6183206106870229,
+        "fnr": 0.3360655737704918,
+        "confusion": {
+          "tp": 81,
+          "fp": 59,
+          "fn": 41,
+          "tn": 64
+        }
+      },
+      "french": {
+        "n": 12,
+        "n_cards": 4,
+        "bonafide": 0,
+        "forged": 12,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "fnr": 0.75,
+        "confusion": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 9,
+          "tn": 0
+        }
+      },
+      "indian": {
+        "n": 27,
+        "n_cards": 9,
+        "bonafide": 0,
+        "forged": 27,
+        "precision": 1.0,
+        "recall": 0.037037037037037035,
+        "f1": 0.07142857142857142,
+        "fnr": 0.9629629629629629,
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 26,
+          "tn": 0
+        }
+      },
+      "netherland": {
+        "n": 186,
+        "n_cards": 31,
+        "bonafide": 93,
+        "forged": 93,
+        "precision": 0.49390243902439024,
+        "recall": 0.8709677419354839,
+        "f1": 0.6303501945525293,
+        "fnr": 0.12903225806451613,
+        "confusion": {
+          "tp": 81,
+          "fp": 83,
+          "fn": 12,
+          "tn": 10
+        }
+      },
+      "persian": {
+        "n": 15,
+        "n_cards": 5,
+        "bonafide": 0,
+        "forged": 15,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715,
+        "fnr": 0.6,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 9,
+          "tn": 0
+        }
+      },
+      "portugal": {
+        "n": 3,
+        "n_cards": 1,
+        "bonafide": 0,
+        "forged": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "fnr": 0.6666666666666666,
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 0
+        }
+      },
+      "russian": {
+        "n": 12,
+        "n_cards": 4,
+        "bonafide": 0,
+        "forged": 12,
+        "precision": 1.0,
+        "recall": 0.4166666666666667,
+        "f1": 0.5882352941176471,
+        "fnr": 0.5833333333333334,
+        "confusion": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 7,
+          "tn": 0
+        }
+      },
+      "singapore": {
+        "n": 168,
+        "n_cards": 28,
+        "bonafide": 84,
+        "forged": 84,
+        "precision": 0.48466257668711654,
+        "recall": 0.9404761904761905,
+        "f1": 0.6396761133603238,
+        "fnr": 0.05952380952380952,
+        "confusion": {
+          "tp": 79,
+          "fp": 84,
+          "fn": 5,
+          "tn": 0
+        }
+      },
+      "turkiye": {
+        "n": 27,
+        "n_cards": 9,
+        "bonafide": 0,
+        "forged": 27,
+        "precision": 1.0,
+        "recall": 0.37037037037037035,
+        "f1": 0.5405405405405406,
+        "fnr": 0.6296296296296297,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 17,
+          "tn": 0
+        }
+      },
+      "ukraine": {
+        "n": 15,
+        "n_cards": 5,
+        "bonafide": 0,
+        "forged": 15,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715,
+        "fnr": 0.6,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 9,
+          "tn": 0
+        }
+      },
+      "usa": {
+        "n": 6,
+        "n_cards": 2,
+        "bonafide": 0,
+        "forged": 6,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857,
+        "fnr": 0.8333333333333334,
+        "confusion": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "tn": 0
+        }
+      }
+    }
+  },
+  "errors_unseen": {
+    "fp_n": 226,
+    "fn_n": 175,
+    "fp_by_document_type": {
+      "singapore": 84,
+      "netherland": 83,
+      "chinese2": 59
+    },
+    "fn_by_document_type": {
+      "chinese2": 41,
+      "indian": 26,
+      "chinese": 25,
+      "turkiye": 17,
+      "netherland": 12,
+      "persian": 9,
+      "french": 9,
+      "ukraine": 9,
+      "arabic": 8,
+      "russian": 7,
+      "singapore": 5,
+      "usa": 5,
+      "portugal": 2
+    },
+    "fp_by_device": {
+      "huawei": 80,
+      "iphone15": 73,
+      "scan": 73
+    },
+    "fn_by_device": {
+      "scan": 58,
+      "huawei": 49,
+      "iphone15pro": 42,
+      "iphone15": 26
+    },
+    "fp_by_attack_type": {
+      "none": 226
+    },
+    "fn_by_attack_type": {
+      "text": 168,
+      "face": 7
+    }
+  },
+  "errors_seen": {
+    "fn_n": 484,
+    "fn_by_document_type": {
+      "chinese": 66,
+      "portugal": 65,
+      "usa": 64,
+      "arabic": 61,
+      "french": 56,
+      "turkiye": 47,
+      "indian": 37,
+      "ukraine": 35,
+      "russian": 30,
+      "persian": 23
+    },
+    "fn_by_device": {
+      "iphone15pro": 181,
+      "scan": 171,
+      "huawei": 132
+    }
+  }
+}

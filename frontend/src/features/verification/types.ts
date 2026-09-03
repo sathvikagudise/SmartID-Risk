@@ -1,3 +1,60 @@
+export type RiskEvidenceState = "AVAILABLE" | "UNAVAILABLE" | "UNKNOWN" | "FAILED";
+export type RiskBand = "LOW" | "MEDIUM" | "HIGH" | "INSUFFICIENT_EVIDENCE";
+
+export interface RiskEvidenceRecord {
+  id: string;
+  source: string;
+  metric: string;
+  status: RiskEvidenceState;
+  value: number | null;
+  confidence: number | null;
+  verdict_low_level: string | boolean | null;
+  detail: Record<string, unknown>;
+  double_count_group: string;
+  limitations: string[];
+  critical: boolean;
+  risk_orientation: "high" | "low";
+}
+
+export interface RiskFiredRule {
+  id: "face_mismatch" | "forged_document_high";
+  message: string;
+  severity: "critical";
+  evidence_ids: string[];
+}
+
+export interface RiskEvidenceReason {
+  code: string;
+  message: string;
+  evidence_id: string | null;
+  severity: "info" | "warning" | "critical";
+}
+
+export interface RiskPolicy {
+  weights: Record<string, number>;
+  band_low: number;
+  band_high: number;
+  gate_forgery_high: number;
+  gate_face_mismatch: number;
+  gate_face_confidence_min: number;
+  critical_evidence_ids: string[];
+  note: string;
+  ml_operating_threshold: number | null;
+}
+
+export interface RiskBlock {
+  risk_score: number | null;
+  risk_band: RiskBand;
+  status: RiskBand;
+  evidence_complete: boolean;
+  evidence: RiskEvidenceRecord[];
+  fired_rules: RiskFiredRule[];
+  reasons: RiskEvidenceReason[];
+  warnings: string[];
+  limitations: string[];
+  policy: RiskPolicy;
+}
+
 export interface UploadResponse {
   request_id: string;
   meta: {
@@ -52,6 +109,7 @@ export interface VerificationReport {
     width: number;
     height: number;
   };
+  risk?: RiskBlock | null;
 }
 
 export interface HistoryItem {

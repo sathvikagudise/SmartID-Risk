@@ -31,7 +31,7 @@ import preprocess as pp
 import train as tr
 import evaluate as ev
 
-ROOT = "C:/Users/sathv/Downloads/Creations/smartidverification"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "experiments", "results", "smoke_test_report.json")
 OUTTXT = os.path.join(ROOT, "experiments", "results", "smoke_test_report.txt")
 

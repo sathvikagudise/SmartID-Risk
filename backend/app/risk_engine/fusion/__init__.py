@@ -1,0 +1,1 @@
+"""Fusion layer implementing the Phase 5.1 recommended strategy (Candidate B)."""
